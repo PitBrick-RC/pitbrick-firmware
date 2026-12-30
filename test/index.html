@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PitBrick testversie</title>
+<meta name="robots" content="noindex">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+<style>
+  :root { --bg:#111; --fg:#eee; --grijs:#9a9a9a; --merk:#FF9800; --kaart:#1c1c1c; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f6f6; --fg:#111; --grijs:#555; --kaart:#fff; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:32px 16px; }
+  h1 { font-size:2rem; margin:0 0 4px; } h1 span { color:var(--merk); }
+  .sub { color:var(--grijs); margin:0 0 24px; }
+  .kaart { background:var(--kaart); border-radius:12px; padding:20px; margin:16px 0; }
+  ol { padding-left:20px; } li { margin:6px 0; }
+  esp-web-install-button button[slot] { background:var(--merk); color:#111; border:0; border-radius:8px; padding:12px 24px; font-size:1.1rem; font-weight:600; cursor:pointer; }
+  .klein { color:var(--grijs); font-size:.9rem; }
+  a.terug { display:inline-block; color:var(--grijs); text-decoration:none; font-weight:600; margin:0 0 16px; }
+  a.terug:hover { color:var(--merk); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pit<span>Brick</span> testversie</h1>
+  <p class="sub">Testversie 2.29 met ONTLADER, alleen voor testrijders</p>
+  <div class="kaart">
+    <ol>
+      <li>Gebruik <b>Chrome</b> of <b>Edge</b> op een computer.</li>
+      <li>Zet de PitBrick aan en sluit hem aan met een USB-C-<b>datakabel</b>.</li>
+      <li>Klik op de knop, kies de poort (<i>USB JTAG/serial debug unit</i>, op een Mac <i>cu.usbmodem…</i>) en klik op <b>Install</b>. Laat <b>Erase device</b> uit, dan blijven je instellingen bewaard.</li>
+      <li>Wacht tot er staat dat het klaar is, ongeveer 1 minuut.</li>
+    </ol>
+    <esp-web-install-button manifest="https://pitbrick-rc.github.io/pitbrick-firmware/test/manifest.json?v=2.29">
+      <button slot="activate">Testversie installeren</button>
+      <span slot="unsupported">Dit werkt niet in deze browser. Gebruik Chrome of Edge op een computer.</span>
+      <span slot="not-allowed">Open deze pagina via https.</span>
+    </esp-web-install-button>
+    <p class="klein">Geen poort te zien? Houd <b>BOOT</b> ingedrukt terwijl je de kabel insteekt.</p>
+  </div>
+  <div class="kaart">
+    <b>Terug naar de gewone versie</b>
+    <p>Dat kan altijd: installeer release 1.04 opnieuw via <a href="https://pitbrick-rc.github.io/pitbrick-firmware/" style="color:inherit">de gewone updatepagina</a>. Je instellingen blijven bewaard.</p>
+  </div>
+  <div class="kaart">
+    <b>Wat is nieuw</b>
+    <p class="klein">Nieuwe tegel ONTLADER voor de ISDT FD-200, met een 2S-accu: uitlezen, starten en stoppen, een kaart per accu met eindspanning en stroom, wakker houden en automatisch ontladen aan of uit. Blijf bij de ontlader als je hem via de PitBrick start. Verder is de Bluetooth-verbinding met de weegschalen steviger gemaakt.</p>
+  </div>
+</main>
+</body>
+</html>
